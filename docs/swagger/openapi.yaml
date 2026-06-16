@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: Backend Ecommerce API
+  version: 1.0.0
+  description: |
+    Documentacion OpenAPI inicial para autenticacion con Sanctum.
+    Esta estructura esta preparada para crecer por modulos.
+servers:
+  - url: http://localhost:8000
+    description: Local
+
+tags:
+  - name: Auth
+    description: Endpoints de autenticacion
+
+paths:
+  /api/auth/register:
+    $ref: ./paths/auth/register.yaml
+  /api/auth/login:
+    $ref: ./paths/auth/login.yaml
+  /api/auth/logout:
+    $ref: ./paths/auth/logout.yaml
+  /api/auth/refresh-token:
+    $ref: ./paths/auth/refresh-token.yaml
+  /api/auth/user:
+    $ref: ./paths/auth/user.yaml
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Token
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Juan Perez
+        email:
+          type: string
+          format: email
+          example: juan@example.com
+        email_verified_at:
+          type: string
+          nullable: true
+          format: date-time
+          example: null
+        created_at:
+          type: string
+          format: date-time
+          example: 2026-06-15T10:00:00Z
+        updated_at:
+          type: string
+          format: date-time
+          example: 2026-06-15T10:00:00Z
+
+    AuthTokenResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        token:
+          type: string
+          example: 1|Gk3fRz....
+        token_type:
+          type: string
+          example: Bearer
+      required:
+        - user
+        - token
+        - token_type
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Sesion cerrada correctamente.
+      required:
+        - message
+
+    ValidationError:
+      type: object
+      properties:
+        message:
+          type: string
+          example: The given data was invalid.
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+
+    UnauthorizedError:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Unauthenticated.
+
+security: []

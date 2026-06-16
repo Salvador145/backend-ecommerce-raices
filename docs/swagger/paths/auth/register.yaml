@@ -1,0 +1,42 @@
+post:
+  tags: [Auth]
+  summary: Registrar usuario
+  description: Crea un nuevo usuario y retorna token de acceso.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            name:
+              type: string
+              example: Juan Perez
+            email:
+              type: string
+              format: email
+              example: juan@example.com
+            password:
+              type: string
+              format: password
+              example: secret123
+            device_name:
+              type: string
+              example: postman
+          required:
+            - name
+            - email
+            - password
+  responses:
+    '201':
+      description: Usuario registrado correctamente.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/AuthTokenResponse
+    '422':
+      description: Error de validacion.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/ValidationError

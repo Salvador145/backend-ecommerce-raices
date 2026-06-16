@@ -1,0 +1,41 @@
+post:
+  tags: [Auth]
+  summary: Refrescar token
+  description: Revoca el token actual y genera uno nuevo para el usuario autenticado.
+  security:
+    - bearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            password:
+              type: string
+              format: password
+              example: secret123
+            device_name:
+              type: string
+              example: postman
+          required:
+            - password
+  responses:
+    '200':
+      description: Token renovado correctamente.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/AuthTokenResponse
+    '401':
+      description: No autenticado.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/UnauthorizedError
+    '422':
+      description: Error de validacion.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/ValidationError

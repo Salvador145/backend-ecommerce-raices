@@ -1,0 +1,19 @@
+post:
+  tags: [Auth]
+  summary: Cerrar sesion
+  description: Revoca el token actual del usuario autenticado.
+  security:
+    - bearerAuth: []
+  responses:
+    '200':
+      description: Logout exitoso.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/MessageResponse
+    '401':
+      description: No autenticado.
+      content:
+        application/json:
+          schema:
+            $ref: ../../openapi.yaml#/components/schemas/UnauthorizedError
